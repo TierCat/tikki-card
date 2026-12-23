@@ -33,6 +33,7 @@
     </a>
     <nav class="desktop-nav">
       <a href="#shop">เลือกแบบ</a>
+      <a href="#pricing">ราคา</a>
       <a href="#how">วิธีสั่ง</a>
       <a href="#contact">ติดต่อ</a>
     </nav>
@@ -76,7 +77,7 @@
           <span class="section-index">01 / SHOP</span>
           <h2>เลือกเรื่องที่<br><em>อยากจะบอก</em></h2>
         </div>
-        <p>กดหมวดเพื่อหาเว็บให้ตรงกับโมเมนต์<br>หรือเลื่อนดูทั้งหมดได้เลย</p>
+        <p>กดหมวดเพื่อหาเว็บให้ตรงกับโมเมนต์<br>หรือเลื่อนดูทั้งหมดได้เลย<br><a class="pricing-shortcut" href="#pricing">ดูรายละเอียดราคา <span aria-hidden="true">↘</span></a></p>
       </div>
 
       <div class="category-wrap">
@@ -95,10 +96,75 @@
       <div class="product-grid" id="productGrid"></div>
     </section>
 
+    <section class="pricing-section" id="pricing" aria-labelledby="pricing-title">
+      <div class="section-head pricing-head">
+        <div>
+          <span class="section-index">02 / PRICING</span>
+          <h2 id="pricing-title">แต่ละราคา<br><em>ต่างกันยังไง?</em></h2>
+        </div>
+        <p>เลือกแบบที่ชอบ แล้วปรับให้เป็นเรื่องราวของคุณ<br class="desktop-only"> แต่ละแพ็กเกจมีรายละเอียดดังนี้</p>
+      </div>
+
+      <div class="pricing-comparison">
+        <table class="pricing-table" aria-labelledby="pricing-title">
+          <thead>
+            <tr>
+              <th scope="col" class="pricing-feature-head">สิ่งที่ได้รับ</th>
+              <th scope="col"><span class="pricing-plan-name">Basic</span><span class="pricing-amount">99<span>.-</span></span></th>
+              <th scope="col"><span class="pricing-plan-name">Standard</span><span class="pricing-amount">199<span>.-</span></span></th>
+              <th scope="col" class="pricing-premium"><span class="pricing-plan-name">Premium</span><span class="pricing-amount">299<span>.-</span></span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">เปลี่ยนชื่อผู้รับ</th><td><span class="pricing-yes">ได้</span></td><td><span class="pricing-yes">ได้</span></td><td class="pricing-premium"><span class="pricing-yes">ได้</span></td></tr>
+            <tr><th scope="row">จำนวนรูปภาพ</th><td><strong>1 รูป</strong></td><td><strong>2–3 รูป</strong></td><td class="pricing-premium"><strong>4–5 รูป</strong></td></tr>
+            <tr><th scope="row">ข้อความ</th><td>ใช้ข้อความเดิม</td><td>ปรับข้อความได้</td><td class="pricing-premium">ปรับข้อความได้</td></tr>
+            <tr><th scope="row">เพลง</th><td>ตามแบบเดิม</td><td>ตามแบบเดิม</td><td class="pricing-premium">เปลี่ยนเพลงได้*</td></tr>
+            <tr><th scope="row">รับลิงก์เว็บไซต์</th><td><span class="pricing-yes">ได้</span></td><td><span class="pricing-yes">ได้</span></td><td class="pricing-premium"><span class="pricing-yes">ได้</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="pricing-mobile">
+        <article class="pricing-mobile-card">
+          <div class="pricing-mobile-title"><h3 class="pricing-plan-name">Basic</h3><p class="pricing-amount">99<span>.-</span></p></div>
+          <dl><div><dt>ชื่อผู้รับ</dt><dd>เปลี่ยนได้</dd></div><div><dt>จำนวนรูปภาพ</dt><dd>1 รูป</dd></div><div><dt>ข้อความ</dt><dd>ใช้ข้อความเดิม</dd></div><div><dt>เพลง</dt><dd>ตามแบบเดิม</dd></div><div><dt>ลิงก์เว็บไซต์</dt><dd>ได้รับ</dd></div></dl>
+        </article>
+        <article class="pricing-mobile-card">
+          <div class="pricing-mobile-title"><h3 class="pricing-plan-name">Standard</h3><p class="pricing-amount">199<span>.-</span></p></div>
+          <dl><div><dt>ชื่อผู้รับ</dt><dd>เปลี่ยนได้</dd></div><div><dt>จำนวนรูปภาพ</dt><dd>2–3 รูป</dd></div><div><dt>ข้อความ</dt><dd>ปรับข้อความได้</dd></div><div><dt>เพลง</dt><dd>ตามแบบเดิม</dd></div><div><dt>ลิงก์เว็บไซต์</dt><dd>ได้รับ</dd></div></dl>
+        </article>
+        <article class="pricing-mobile-card pricing-mobile-premium">
+          <div class="pricing-mobile-title"><h3 class="pricing-plan-name">Premium</h3><p class="pricing-amount">299<span>.-</span></p></div>
+          <dl><div><dt>ชื่อผู้รับ</dt><dd>เปลี่ยนได้</dd></div><div><dt>จำนวนรูปภาพ</dt><dd>4–5 รูป</dd></div><div><dt>ข้อความ</dt><dd>ปรับข้อความได้</dd></div><div><dt>เพลง</dt><dd>เปลี่ยนเพลงได้*</dd></div><div><dt>ลิงก์เว็บไซต์</dt><dd>ได้รับ</dd></div></dl>
+        </article>
+      </div>
+
+      <div class="pricing-extra">
+        <article class="pricing-extra-card pricing-special">
+          <div class="pricing-extra-heading">
+            <h3>Special Edition</h3>
+            <span class="pricing-amount">489<span>.-</span></span>
+          </div>
+          <p>เว็บธีมพิเศษ พร้อมลูกเล่นเฉพาะคอลเลกชัน เช่น ธีมฟุตบอล ปรับชื่อ รูป ข้อความ และเพลงตามแม่แบบได้</p>
+          <a class="pricing-link" href="#shop">เลือกแบบที่ชอบ <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="pricing-extra-card pricing-custom">
+          <div class="pricing-extra-heading">
+            <h3>Custom Website</h3>
+            <div class="pricing-custom-price"><span>เริ่มต้น</span><span class="pricing-amount">690<span>.-</span></span></div>
+          </div>
+          <p>ออกแบบเว็บใหม่ตามบรีฟของคุณ เลือกธีม เรื่องราว และลูกเล่นได้ ประเมินราคาตามรายละเอียดงาน</p>
+          <a class="pricing-link" href="#contact">ทักมาคุยเรื่อง Custom <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+      <p class="pricing-note">ราคาหน่วยบาทต่อเว็บไซต์ • จำนวนรูปและลูกเล่นขึ้นอยู่กับแม่แบบที่เลือก<br>* เปลี่ยนเพลงได้ในแม่แบบที่รองรับ หากต้องการรูปที่ 5 ในแพ็กเกจ Premium แจ้งทางร้านก่อนสั่งได้เลย</p>
+    </section>
+
     <section class="how-section" id="how">
       <div class="section-head reveal">
         <div>
-          <span class="section-index">02 / HOW TO ORDER</span>
+          <span class="section-index">03 / HOW TO ORDER</span>
           <h2>ง่ายมาก<br><em>3 ขั้นตอน</em></h2>
         </div>
       </div>
@@ -121,7 +187,7 @@
     <section class="contact" id="contact">
       <img src="tikki-cat-mail.png" alt="" class="contact-cat reveal" />
       <div class="contact-copy reveal">
-        <span class="section-index">03 / SAY HI</span>
+        <span class="section-index">04 / SAY HI</span>
         <h2>พร้อมส่ง<br>ความน่ารัก<br><em>หรือยัง?</em></h2>
         <p>มีคำถามหรือเลือกไม่ถูก ทักมาคุยกันได้เลย<br>รับทำเว็บ Custom ตามบรีฟ เริ่มต้น 690.-</p>
         <a class="instagram-btn magnetic" href="https://www.instagram.com/tikki_card?igsh=NTBvb3N1YzRiMzd0&utm_source=qr" target="_blank" rel="noopener">
