@@ -15,7 +15,7 @@ const products = [
     tagLabel: "BIRTHDAY",
     description: "วันเกิดสดใส มีจังหวะเซอร์ไพรส์และโมเมนต์น่ารัก",
     price: 99,
-    salePrice: 49,
+    salePrice: null,
     bg: "#ffe1b8",
     tilt: "-3deg",
     url: "https://birthday-aci.pages.dev/"
@@ -28,7 +28,7 @@ const products = [
     tagLabel: "LOVE · FUN",
     description: "เคาะประตูก่อน แล้วค่อยเปิดเข้าไปเจอเซอร์ไพรส์",
     price: 99,
-    salePrice: 49,
+    salePrice: null,
     bg: "#e4efe1",
     tilt: "3deg",
     url: "https://knock-the-door.pages.dev/"
@@ -41,7 +41,7 @@ const products = [
     tagLabel: "LOVE · FUN",
     description: "ข่าวด่วน ข่าวลับ เกี่ยวกับความรักแบบมีเรื่อง",
     price: 99,
-    salePrice: 49,
+    salePrice: null,
     bg: "#deedf7",
     tilt: "-2deg",
     url: "https://breaking-news-d05.pages.dev/"
@@ -54,7 +54,7 @@ const products = [
     tagLabel: "LOVE · FUN",
     description: "เกมคำถามกวน ๆ ก่อนเฉลยแบบเขิน ๆ",
     price: 99,
-    salePrice: 49,
+    salePrice: null,
     bg: "#f8dce5",
     tilt: "2deg",
     url: "https://who-is-the-cutest.pages.dev/"
@@ -67,7 +67,7 @@ const products = [
     tagLabel: "FRIEND · FUN",
     description: "คำชวนดริ้งในรูปแบบมินิเกม ส่งให้เพื่อนก็ได้",
     price: 99,
-    salePrice: 49,
+    salePrice: null,
     bg: "#e8eadc",
     tilt: "-2deg",
     url: "https://drink-1qk.pages.dev/"
