@@ -10,6 +10,24 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
+<style>
+/* FREE PLAY collection: add another .free-play-card as the catalogue grows. */
+.free-play-section{padding:40px clamp(22px,7vw,110px) 34px;scroll-margin-top:24px}
+.free-play-shell{background:#f0eadf;border:1px solid #e1d6c8;border-radius:30px;padding:clamp(24px,4.5vw,64px);display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:center;gap:clamp(28px,5vw,70px)}
+.free-play-kicker{font:700 12px/1 "DM Sans",sans-serif;letter-spacing:1.8px;color:#796b61}
+.free-play-heading h2{font:700 clamp(64px,9vw,142px)/.77 "DM Sans",sans-serif;letter-spacing:-.085em;margin:21px 0 20px;color:#ef7656}
+.free-play-heading h2 span{display:block;color:#2b211b}.free-play-heading p{font-size:16px;line-height:1.55;color:#74675d;margin:0}
+.free-play-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:18px}
+.free-play-card{background:#fffaf3;border:1px solid #ded2c1;border-radius:23px;overflow:hidden;box-shadow:0 10px 25px #4636220d}
+.free-play-art{display:block;aspect-ratio:360/215;overflow:hidden;background:#dce9b7}.free-play-art svg{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}.free-play-art:hover svg{transform:scale(1.04)}
+.free-play-body{padding:20px}.free-play-card-title{display:flex;align-items:center;justify-content:space-between;gap:10px}.free-play-card-title h3{font:700 clamp(19px,2vw,25px)/1.15 "DM Sans",sans-serif;letter-spacing:-.8px;margin:0}
+.free-play-card-title span{color:#3b6038;background:#e1edba;padding:6px 10px;border-radius:99px;font:700 12px/1 "DM Sans",sans-serif}
+.free-play-body p{color:#74675d;font-size:14px;line-height:1.6;margin:10px 0 16px}
+.free-play-button{display:flex;gap:7px;align-items:center;justify-content:center;background:#2b211b;color:#fffaf3;border-radius:99px;padding:13px 18px;font-size:15px;font-weight:600;transition:background .2s,transform .2s}.free-play-button:hover{background:#435b36;transform:translateY(-1px)}
+.free-play-button:focus-visible,.free-play-art:focus-visible{outline:3px solid #ef7656;outline-offset:-3px}
+@media(max-width:760px){.free-play-section{padding-top:25px;padding-bottom:20px}.free-play-shell{grid-template-columns:1fr;padding:24px;gap:24px;border-radius:23px}.free-play-heading h2{font-size:clamp(55px,13vw,90px);line-height:.9;margin:12px 0}.free-play-heading h2 span{display:inline}.free-play-heading p br{display:none}.free-play-heading p{font-size:15px}.free-play-body{padding:17px}}
+@media(prefers-reduced-motion:reduce){.free-play-art svg,.free-play-button{transition:none}}
+</style>
 </head>
 <body>
   <div class="intro-transition" id="introTransition">
@@ -32,6 +50,7 @@
       <span>TIKKI</span>
     </a>
     <nav class="desktop-nav">
+      <a href="#free-play" style="font-weight:700;color:#d96243">เล่นฟรี</a>
       <a href="#shop">เลือกแบบ</a>
       <a href="#pricing">ราคา</a>
       <a href="#how">วิธีสั่ง</a>
@@ -46,9 +65,10 @@
         <div class="eyebrow"><span class="live-dot"></span> DIGITAL WEB CARDS</div>
         <h1>ส่งความรู้สึก<br>ให้<span class="scribble">น่าจดจำ</span><br>กว่าข้อความเดิมๆ</h1>
         <p>เว็บเซอร์ไพรส์จิ๋วๆ ที่ตั้งใจทำให้คนรับยิ้มได้จริง<br class="desktop-only"> เลือกแบบ ส่งข้อมูล แล้วรอรับลิงก์ของคุณได้เลย</p>
-        <div class="hero-actions">
+        <div class="hero-actions" style="flex-wrap:wrap">
           <a class="primary-btn magnetic" href="#shop">เลือกเว็บที่ชอบ <span>→</span></a>
           <a class="text-btn" href="#how">สั่งยังไง?</a>
+          <a class="text-btn" href="#free-play" style="color:#d96243;font-weight:600">เล่นเกมฟรี</a>
         </div>
         
       </div>
@@ -68,6 +88,26 @@
       <div class="marquee-track">
         <span>BIRTHDAY</span><b>✦</b><span>LOVE</span><b>✦</b><span>SORRY</span><b>✦</b><span>FRIENDSHIP</span><b>✦</b><span>SURPRISE</span><b>✦</b>
         <span>BIRTHDAY</span><b>✦</b><span>LOVE</span><b>✦</b><span>SORRY</span><b>✦</b><span>FRIENDSHIP</span><b>✦</b><span>SURPRISE</span><b>✦</b>
+      </div>
+    </section>
+
+    <section class="free-play-section" id="free-play" aria-labelledby="free-play-title">
+      <div class="free-play-shell">
+        <div class="free-play-heading">
+          <span class="free-play-kicker">TIKKI MINI GAMES</span>
+          <h2 id="free-play-title">FREE <span>PLAY.</span></h2>
+          <p>เกมน่ารัก ๆ จาก TIKKI<br>เล่นฟรี ไม่ต้องสั่งซื้อ</p>
+        </div>
+        <div class="free-play-grid">
+          <article class="free-play-card">
+            <a class="free-play-art" href="games/12-lucky-grapes/" aria-label="เล่น 12 Lucky Grapes ฟรี"><svg viewBox="0 0 360 255" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><radialGradient id="freeGrape" cx="30%" cy="25%" r="80%"><stop stop-color="#e5f4b0"/><stop offset="1" stop-color="#8eb752"/></radialGradient><g id="freePlayCat" stroke="#855933" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M110 96Q143 91 136 71Q132 59 122 67Q133 86 110 84" fill="#eca05a"/><ellipse cx="73" cy="94" rx="40" ry="27" fill="#eda85f"/><path d="M29 49 20 8Q22 1 31 6L52 27Q74 20 93 27L116 6Q122 2 124 11L118 51" fill="#f2aa62"/><path d="M30 14 34 35 47 29Z M113 15 99 29 112 36Z" fill="#f5c3ad" stroke="none"/><ellipse cx="73" cy="56" rx="51" ry="40" fill="#f2ad67"/><path d="M64 20 68 35M74 18V36M84 21 80 35" stroke="#b9783f" stroke-width="4"/><path d="M23 55 36 59M24 65 37 68M123 55 111 59M121 65 109 68" stroke="#c68043" stroke-width="4"/><ellipse cx="73" cy="72" rx="27" ry="19" fill="#fff0cf" stroke="none"/><circle cx="53" cy="57" r="4.5" fill="#583d2d" stroke="none"/><circle cx="93" cy="57" r="4.5" fill="#583d2d" stroke="none"/><path d="M68 68Q73 65 78 68L73 73Z" fill="#d88878" stroke="none"/><path d="M73 73Q69 80 64 75M73 73Q77 80 82 75" fill="none" stroke="#885d42" stroke-width="1.8"/><path d="M34 72 15 69M35 79 17 83M112 72 131 69M111 79 129 83" fill="none" stroke="#9a6844" stroke-width="1.7"/><ellipse cx="48" cy="112" rx="17" ry="10" fill="#fff0cf"/><ellipse cx="96" cy="112" rx="17" ry="10" fill="#fff0cf"/></g></defs><rect width="360" height="255" fill="#dce9b7"/><circle cx="180" cy="138" r="106" fill="#f8f4db"/><path d="M46 49h268v19H46z" fill="#a77349" stroke="#855933" stroke-width="2"/><path d="M58 67h15v161H55zM287 67h15l3 161h-18z" fill="#c09260" stroke="#855933" stroke-width="2"/><rect x="40" y="40" width="280" height="16" rx="5" fill="#e0b182" stroke="#855933" stroke-width="2"/><ellipse cx="180" cy="223" rx="117" ry="17" fill="#a5b285" opacity=".45"/><use href="#freePlayCat" transform="translate(107 74) scale(1)"/><ellipse cx="180" cy="205" rx="83" ry="25" fill="#d2ba8e" stroke="#9f845c" stroke-width="2"/><ellipse cx="180" cy="198" rx="83" ry="25" fill="#fff7dc" stroke="#b6a678" stroke-width="2"/><ellipse cx="142" cy="177" rx="13" ry="12" fill="url(#freeGrape)" stroke="#75964d" stroke-width="1.3"/><ellipse cx="167" cy="177" rx="13" ry="12" fill="url(#freeGrape)" stroke="#75964d" stroke-width="1.3"/><ellipse cx="192" cy="177" rx="13" ry="12" fill="url(#freeGrape)" stroke="#75964d" stroke-width="1.3"/><ellipse cx="217" cy="177" rx="13" ry="12" fill="url(#freeGrape)" stroke="#75964d" stroke-width="1.3"/><ellipse cx="142" cy="194" rx="13" ry="12" fill="url(#freeGrape)" stroke="#75964d" stroke-width="1.3"/><ellipse cx="167" cy="194" rx="13" ry="12" fill="url(#freeGrape)" stroke="#75964d" stroke-width="1.3"/><ellipse cx="192" cy="194" rx="13" ry="12" fill="url(#freeGrape)" stroke="#75964d" stroke-width="1.3"/><ellipse cx="217" cy="194" rx="13" ry="12" fill="url(#freeGrape)" stroke="#75964d" stroke-width="1.3"/><ellipse cx="142" cy="211" rx="13" ry="12" fill="url(#freeGrape)" stroke="#75964d" stroke-width="1.3"/><ellipse cx="167" cy="211" rx="13" ry="12" fill="url(#freeGrape)" stroke="#75964d" stroke-width="1.3"/><ellipse cx="192" cy="211" rx="13" ry="12" fill="url(#freeGrape)" stroke="#75964d" stroke-width="1.3"/><ellipse cx="217" cy="211" rx="13" ry="12" fill="url(#freeGrape)" stroke="#75964d" stroke-width="1.3"/><ellipse cx="110" cy="188" rx="12" ry="9" fill="#fff0cf" stroke="#855933" stroke-width="2" transform="rotate(-23 110 188)"/><ellipse cx="250" cy="188" rx="12" ry="9" fill="#fff0cf" stroke="#855933" stroke-width="2" transform="rotate(23 250 188)"/></svg></a>
+            <div class="free-play-body">
+              <div class="free-play-card-title"><h3>12 Lucky Grapes</h3><span>FREE</span></div>
+              <p>มุดใต้โต๊ะ กินองุ่นเขียว 12 ลูก รับคำทำนายความรักปี 2027</p>
+              <a class="free-play-button" href="games/12-lucky-grapes/"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M8 5.5 19 12 8 18.5Z" fill="currentColor"/></svg> เริ่มเล่นฟรี</a>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
