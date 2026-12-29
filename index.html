@@ -27,6 +27,32 @@
 .free-play-button:focus-visible,.free-play-art:focus-visible{outline:3px solid #ef7656;outline-offset:-3px}
 @media(max-width:760px){.free-play-section{padding-top:25px;padding-bottom:20px}.free-play-shell{grid-template-columns:1fr;padding:24px;gap:24px;border-radius:23px}.free-play-heading h2{font-size:clamp(55px,13vw,90px);line-height:.9;margin:12px 0}.free-play-heading h2 span{display:inline}.free-play-heading p br{display:none}.free-play-heading p{font-size:15px}.free-play-body{padding:17px}}
 @media(prefers-reduced-motion:reduce){.free-play-art svg,.free-play-button{transition:none}}
+
+/* Compact default; expand to browse full-size game cards. */
+.free-play-toggle{display:inline-flex;align-items:center;gap:8px;border:1px solid #cfbdad;border-radius:99px;background:#fffaf3;color:#2b211b;padding:9px 13px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;margin-top:15px;transition:background .2s}
+.free-play-toggle:hover{background:#f8dfd0}.free-play-toggle:focus-visible{outline:3px solid #ef7656;outline-offset:3px}.free-play-toggle svg{width:17px;height:17px;transition:transform .25s}.free-play-section[data-expanded="true"] .free-play-toggle svg{transform:rotate(180deg)}
+.free-play-section[data-expanded="false"]{padding-top:29px;padding-bottom:16px}
+.free-play-section[data-expanded="false"] .free-play-shell{padding:22px clamp(20px,3vw,36px);grid-template-columns:minmax(195px,.68fr) minmax(0,1.85fr);gap:clamp(16px,3vw,35px);border-radius:25px}
+.free-play-section[data-expanded="false"] .free-play-heading h2{font-size:clamp(41px,4.4vw,64px);line-height:.9;letter-spacing:-.07em;margin:6px 0 0}
+.free-play-section[data-expanded="false"] .free-play-heading h2 span{display:inline}
+.free-play-section[data-expanded="false"] .free-play-heading p{display:none}
+.free-play-section[data-expanded="false"] .free-play-kicker{font-size:10px;letter-spacing:1px}
+.free-play-section[data-expanded="false"] .free-play-toggle{margin-top:11px}
+.free-play-section[data-expanded="false"] .free-play-grid{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(230px,1fr);grid-template-columns:none;gap:10px;overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:x mandatory;scrollbar-width:thin;padding:3px 2px 6px;align-items:stretch}
+.free-play-section[data-expanded="false"] .free-play-card{flex-direction:row;border-radius:15px;min-width:0;scroll-snap-align:start;box-shadow:none}
+.free-play-section[data-expanded="false"] .free-play-art{width:43%;flex-shrink:0;aspect-ratio:unset;min-height:108px}
+.free-play-section[data-expanded="false"] .free-play-art svg{object-fit:contain;min-height:108px}
+.free-play-section[data-expanded="false"] .free-play-body{padding:13px 12px;min-width:0;justify-content:center;gap:8px}
+.free-play-section[data-expanded="false"] .free-play-card-title{gap:0}
+.free-play-section[data-expanded="false"] .free-play-card-title h3{font-size:clamp(16px,1.6vw,20px);line-height:1.12;letter-spacing:-.5px}
+.free-play-section[data-expanded="false"] .free-play-card-title span,.free-play-section[data-expanded="false"] .free-play-body p{display:none}
+.free-play-section[data-expanded="false"] .free-play-button{justify-content:flex-start;gap:4px;align-self:flex-start;background:none;color:#d96243;border-radius:0;font-size:13px;padding:0;margin:0;box-shadow:none}
+.free-play-section[data-expanded="false"] .free-play-button svg{width:14px;height:14px}
+.free-play-art[href="games/random-fortune-2027/"]{background:#f2d8c9}
+@media (max-width:1000px) and (min-width:761px){.free-play-section[data-expanded="false"] .free-play-shell{grid-template-columns:minmax(0,1fr);gap:12px}.free-play-section[data-expanded="false"] .free-play-heading{display:flex;align-items:center;gap:12px}.free-play-section[data-expanded="false"] .free-play-heading h2{margin:0}.free-play-section[data-expanded="false"] .free-play-kicker{display:none}.free-play-section[data-expanded="false"] .free-play-toggle{margin:0 0 0 auto}}
+@media(max-width:760px){.free-play-section[data-expanded="false"]{padding-top:22px;padding-bottom:12px}.free-play-section[data-expanded="false"] .free-play-shell{grid-template-columns:1fr;padding:16px;gap:12px;border-radius:20px}.free-play-section[data-expanded="false"] .free-play-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}.free-play-section[data-expanded="false"] .free-play-kicker{display:none}.free-play-section[data-expanded="false"] .free-play-heading h2{margin:0;font-size:clamp(28px,7.5vw,43px);line-height:1}.free-play-section[data-expanded="false"] .free-play-toggle{margin:0;padding:7px 10px;font-size:11px;gap:4px}.free-play-section[data-expanded="false"] .free-play-toggle svg{width:15px;height:15px}.free-play-section[data-expanded="false"] .free-play-grid{grid-auto-columns:minmax(135px,calc((100% - 10px)/2));gap:10px}.free-play-section[data-expanded="false"] .free-play-card{flex-direction:column}.free-play-section[data-expanded="false"] .free-play-art{width:100%;aspect-ratio:360/215;min-height:0}.free-play-section[data-expanded="false"] .free-play-art svg{min-height:0}.free-play-section[data-expanded="false"] .free-play-body{padding:11px 10px;gap:6px;justify-content:space-between}.free-play-section[data-expanded="false"] .free-play-card-title h3{font-size:15px;line-height:1.2;letter-spacing:-.25px}.free-play-section[data-expanded="false"] .free-play-button{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.free-play-toggle,.free-play-toggle svg{transition:none}}
+
 </style>
 </head>
 <body>
@@ -91,14 +117,15 @@
       </div>
     </section>
 
-    <section class="free-play-section" id="free-play" aria-labelledby="free-play-title">
+    <section class="free-play-section" id="free-play" aria-labelledby="free-play-title" data-expanded="false">
       <div class="free-play-shell">
         <div class="free-play-heading">
           <span class="free-play-kicker">TIKKI MINI GAMES</span>
           <h2 id="free-play-title">FREE <span>PLAY.</span></h2>
           <p>เกมน่ารัก ๆ จาก TIKKI<br>เล่นฟรี ไม่ต้องสั่งซื้อ</p>
+          <button class="free-play-toggle" id="freePlayToggle" type="button" aria-expanded="false" aria-controls="freePlayGrid"><span>ดูรายละเอียด</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
         </div>
-        <div class="free-play-grid">
+        <div class="free-play-grid" id="freePlayGrid">
           <article class="free-play-card">
             <a class="free-play-art" href="games/12-lucky-grapes/" aria-label="เล่น 12 Lucky Grapes ฟรี"><svg viewBox="0 0 360 255" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><radialGradient id="freeGrape" cx="30%" cy="25%" r="80%"><stop stop-color="#e5f4b0"/><stop offset="1" stop-color="#8eb752"/></radialGradient><g id="freePlayCat" stroke="#855933" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M110 96Q143 91 136 71Q132 59 122 67Q133 86 110 84" fill="#eca05a"/><ellipse cx="73" cy="94" rx="40" ry="27" fill="#eda85f"/><path d="M29 49 20 8Q22 1 31 6L52 27Q74 20 93 27L116 6Q122 2 124 11L118 51" fill="#f2aa62"/><path d="M30 14 34 35 47 29Z M113 15 99 29 112 36Z" fill="#f5c3ad" stroke="none"/><ellipse cx="73" cy="56" rx="51" ry="40" fill="#f2ad67"/><path d="M64 20 68 35M74 18V36M84 21 80 35" stroke="#b9783f" stroke-width="4"/><path d="M23 55 36 59M24 65 37 68M123 55 111 59M121 65 109 68" stroke="#c68043" stroke-width="4"/><ellipse cx="73" cy="72" rx="27" ry="19" fill="#fff0cf" stroke="none"/><circle cx="53" cy="57" r="4.5" fill="#583d2d" stroke="none"/><circle cx="93" cy="57" r="4.5" fill="#583d2d" stroke="none"/><path d="M68 68Q73 65 78 68L73 73Z" fill="#d88878" stroke="none"/><path d="M73 73Q69 80 64 75M73 73Q77 80 82 75" fill="none" stroke="#885d42" stroke-width="1.8"/><path d="M34 72 15 69M35 79 17 83M112 72 131 69M111 79 129 83" fill="none" stroke="#9a6844" stroke-width="1.7"/><ellipse cx="48" cy="112" rx="17" ry="10" fill="#fff0cf"/><ellipse cx="96" cy="112" rx="17" ry="10" fill="#fff0cf"/></g></defs><rect width="360" height="255" fill="#dce9b7"/><circle cx="180" cy="138" r="106" fill="#f8f4db"/><path d="M46 49h268v19H46z" fill="#a77349" stroke="#855933" stroke-width="2"/><path d="M58 67h15v161H55zM287 67h15l3 161h-18z" fill="#c09260" stroke="#855933" stroke-width="2"/><rect x="40" y="40" width="280" height="16" rx="5" fill="#e0b182" stroke="#855933" stroke-width="2"/><ellipse cx="180" cy="223" rx="117" ry="17" fill="#a5b285" opacity=".45"/><use href="#freePlayCat" transform="translate(107 74) scale(1)"/><ellipse cx="180" cy="205" rx="83" ry="25" fill="#d2ba8e" stroke="#9f845c" stroke-width="2"/><ellipse cx="180" cy="198" rx="83" ry="25" fill="#fff7dc" stroke="#b6a678" stroke-width="2"/><ellipse cx="142" cy="177" rx="13" ry="12" fill="url(#freeGrape)" stroke="#75964d" stroke-width="1.3"/><ellipse cx="167" cy="177" rx="13" ry="12" fill="url(#freeGrape)" stroke="#75964d" stroke-width="1.3"/><ellipse cx="192" cy="177" rx="13" ry="12" fill="url(#freeGrape)" stroke="#75964d" stroke-width="1.3"/><ellipse cx="217" cy="177" rx="13" ry="12" fill="url(#freeGrape)" stroke="#75964d" stroke-width="1.3"/><ellipse cx="142" cy="194" rx="13" ry="12" fill="url(#freeGrape)" stroke="#75964d" stroke-width="1.3"/><ellipse cx="167" cy="194" rx="13" ry="12" fill="url(#freeGrape)" stroke="#75964d" stroke-width="1.3"/><ellipse cx="192" cy="194" rx="13" ry="12" fill="url(#freeGrape)" stroke="#75964d" stroke-width="1.3"/><ellipse cx="217" cy="194" rx="13" ry="12" fill="url(#freeGrape)" stroke="#75964d" stroke-width="1.3"/><ellipse cx="142" cy="211" rx="13" ry="12" fill="url(#freeGrape)" stroke="#75964d" stroke-width="1.3"/><ellipse cx="167" cy="211" rx="13" ry="12" fill="url(#freeGrape)" stroke="#75964d" stroke-width="1.3"/><ellipse cx="192" cy="211" rx="13" ry="12" fill="url(#freeGrape)" stroke="#75964d" stroke-width="1.3"/><ellipse cx="217" cy="211" rx="13" ry="12" fill="url(#freeGrape)" stroke="#75964d" stroke-width="1.3"/><ellipse cx="110" cy="188" rx="12" ry="9" fill="#fff0cf" stroke="#855933" stroke-width="2" transform="rotate(-23 110 188)"/><ellipse cx="250" cy="188" rx="12" ry="9" fill="#fff0cf" stroke="#855933" stroke-width="2" transform="rotate(23 250 188)"/></svg></a>
             <div class="free-play-body">
@@ -265,5 +292,8 @@
   </div>
 
   <script src="script.js"></script>
+<script>
+(function(){const section=document.getElementById('free-play'),button=document.getElementById('freePlayToggle');if(!section||!button)return;button.addEventListener('click',function(){const expanded=section.dataset.expanded!=='true';section.dataset.expanded=String(expanded);button.setAttribute('aria-expanded',String(expanded));button.querySelector('span').textContent=expanded?'ย่อรายละเอียด':'ดูรายละเอียด';});})();
+</script>
 </body>
 </html>
