@@ -9,6 +9,19 @@
 
 const products = [
   {
+    code: "10",
+    title: "Sea You in 2027",
+    tags: ["special", "love", "friend"],
+    tagLabel: "NEW YEAR · SPECIAL",
+    description: "ดำน้ำไปเก็บไข่มุกความทรงจำ 5 รูป นับถอยหลังสู่ปี 2027 และเปิดจดหมายอวยพรปีใหม่",
+    price: 299,
+    salePrice: null,
+    bg: "#dbe8f4",
+    tilt: "-2deg",
+    url: "https://tiercat.github.io/seayounextyear/"
+  },
+
+  {
     code: "00",
     title: "Birthday Pop!",
     tags: ["birthday"],
