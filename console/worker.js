@@ -14,18 +14,73 @@ function page(email,stats,distribution,rows,total,filter,q,offset,facetAverages)
  const fields=(url)=>new URLSearchParams({q,status:filter,offset:String(url)}).toString();
  const counts=Object.fromEntries(distribution.map(r=>[r.band,r.n]));
  const fmt=rows.map(r=>{const vals=scores(r.facets),completed=!!r.finished_at;return '<tr><td><strong>'+esc(r.display_name)+'</strong><small>'+esc(r.id.slice(0,8))+'</small></td><td><span class="pill '+(completed?'':'pending')+'">'+(completed?'เล่นจบ':'เริ่มแล้ว')+'</span></td><td>'+esc(types[r.type]||'—')+'<small>'+esc(bands[r.band]||'')+'</small></td><td>'+esc(r.score===null?'—':r.score+'/100')+'</td><td>'+esc(iso(r.started_at))+'<small>จบ: '+esc(iso(r.finished_at))+'</small></td><td>'+(completed?'<details><summary>5 มิติ</summary><div class="rowdetail">'+facetNames.map((f,i)=>'<span>'+f+' · '+esc(vals[i]??'—')+'</span>').join('')+'</div></details>':'—')+'</td><td><form method="post" action="/delete" onsubmit="return confirm(\'ลบข้อมูลรอบนี้ออกจากฐานข้อมูลใช่ไหม?\')"><input type="hidden" name="id" value="'+esc(r.id)+'"><button class="danger">ลบ</button></form></td></tr>'}).join('');
- return '<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>TIKKI Console</title><style>'+styles+'</style></head><body><header><div class="brand">TIKKI <span>Console</span></div><div class="account"><span>'+esc(email)+'</span><a href="/cdn-cgi/access/logout">ออกจากระบบ</a></div></header><main class="wrap"><div class="intro"><div><span class="eyebrow">PRIVATE ANALYTICS</span><h1>Social Battery</h1><p>ภาพรวมผู้เล่นที่เลือกยินยอมบันทึกข้อมูล · 90 วันล่าสุด</p></div><a class="btn primary" href="/export?'+esc(fields(0))+'">ดาวน์โหลด CSV</a></div><section class="grid"><div class="card kpi"><span>เริ่มเล่น</span><strong>'+count+'</strong></div><div class="card kpi"><span>เล่นจบ</span><strong>'+finished+'</strong></div><div class="card kpi"><span>วันนี้ (เวลาไทย)</span><strong>'+stats.today+'</strong></div><div class="card kpi"><span>Completion rate</span><strong>'+pct+'%</strong></div></section><section class="analytics"><div class="card"><h2>แนวโน้มบุคลิกภาพ</h2>'+Object.keys(bands).map(b=>'<div class="barrow"><span>'+b+'</span><div class="bar"><i style="width:'+(finished?Math.round((counts[b]||0)/finished*100):0)+'%"></i></div><span>'+(counts[b]||0)+'</span></div>').join('')+'<p>จากผู้ที่ทำครบและยินยอมเท่านั้น</p></div><div class="card"><h2>คะแนนเฉลี่ยแต่ละมิติ</h2>'+facetNames.map((f,i)=>'<div class="barrow"><span>'+f+'</span><div class="bar"><i style="width:'+Number(facetAverages[i]||0)+'%"></i></div><span>'+(facetAverages[i]??'—')+'</span></div>').join('')+'</div></section><section class="card"><h2>ผู้เล่น</h2><div class="toolbar"><form method="get" class="filters"><input name="q" placeholder="ค้นหาชื่อเล่น" maxlength="32" value="'+esc(q)+'"><select name="status"><option value="all">ทุกสถานะ</option>'+[['finished','เล่นจบ'],['started','เริ่มแล้ว'],...Object.keys(bands).map(b=>[b,b])].map(([v,s])=>'<option value="'+esc(v)+'" '+(filter===v?'selected':'')+'>'+esc(s)+'</option>').join('')+'</select><button>ค้นหา</button></form><a href="/" class="btn">รีเฟรช</a></div><div class="tablebox"><table><thead><tr><th>ชื่อเล่น / รอบ</th><th>สถานะ</th><th>ผลลัพธ์</th><th>คะแนน</th><th>เวลาไทย</th><th>รายละเอียด</th><th>จัดการ</th></tr></thead><tbody>'+(fmt||'<tr><td colspan="7" style="text-align:center;padding:46px;color:#778176">ยังไม่มีข้อมูลตรงกับเงื่อนไข</td></tr>')+'</tbody></table></div><div class="pagination"><span>'+(total?offset+1:0)+'–'+Math.min(offset+50,total)+' จาก '+total+' รอบ</span><div>'+(offset?'<a class="btn" href="/?'+esc(fields(Math.max(0,offset-50)))+'">ก่อนหน้า</a>':'')+(offset+50<total?'<a class="btn" href="/?'+esc(fields(offset+50))+'">ถัดไป</a>':'')+'</div></div></section><footer>เฉพาะผู้เล่นที่ยินยอม · ผลลัพธ์ของเกมไม่ใช่การวินิจฉัยหรือแบบประเมินมาตรฐาน · ไม่บันทึกคำตอบดิบ</footer></main></body></html>';
+ return '<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>TIKKI Console</title><style>'+styles+'</style></head><body><header><div class="brand">TIKKI <span>Console</span></div><div class="account"><span>'+esc(email)+'</span><form action="/logout" method="post"><button type="submit">ออกจากระบบ</button></form></div></header><main class="wrap"><div class="intro"><div><span class="eyebrow">PRIVATE ANALYTICS</span><h1>Social Battery</h1><p>ภาพรวมผู้เล่นที่เลือกยินยอมบันทึกข้อมูล · 90 วันล่าสุด</p></div><a class="btn primary" href="/export?'+esc(fields(0))+'">ดาวน์โหลด CSV</a></div><section class="grid"><div class="card kpi"><span>เริ่มเล่น</span><strong>'+count+'</strong></div><div class="card kpi"><span>เล่นจบ</span><strong>'+finished+'</strong></div><div class="card kpi"><span>วันนี้ (เวลาไทย)</span><strong>'+stats.today+'</strong></div><div class="card kpi"><span>Completion rate</span><strong>'+pct+'%</strong></div></section><section class="analytics"><div class="card"><h2>แนวโน้มบุคลิกภาพ</h2>'+Object.keys(bands).map(b=>'<div class="barrow"><span>'+b+'</span><div class="bar"><i style="width:'+(finished?Math.round((counts[b]||0)/finished*100):0)+'%"></i></div><span>'+(counts[b]||0)+'</span></div>').join('')+'<p>จากผู้ที่ทำครบและยินยอมเท่านั้น</p></div><div class="card"><h2>คะแนนเฉลี่ยแต่ละมิติ</h2>'+facetNames.map((f,i)=>'<div class="barrow"><span>'+f+'</span><div class="bar"><i style="width:'+Number(facetAverages[i]||0)+'%"></i></div><span>'+(facetAverages[i]??'—')+'</span></div>').join('')+'</div></section><section class="card"><h2>ผู้เล่น</h2><div class="toolbar"><form method="get" class="filters"><input name="q" placeholder="ค้นหาชื่อเล่น" maxlength="32" value="'+esc(q)+'"><select name="status"><option value="all">ทุกสถานะ</option>'+[['finished','เล่นจบ'],['started','เริ่มแล้ว'],...Object.keys(bands).map(b=>[b,b])].map(([v,s])=>'<option value="'+esc(v)+'" '+(filter===v?'selected':'')+'>'+esc(s)+'</option>').join('')+'</select><button>ค้นหา</button></form><a href="/" class="btn">รีเฟรช</a></div><div class="tablebox"><table><thead><tr><th>ชื่อเล่น / รอบ</th><th>สถานะ</th><th>ผลลัพธ์</th><th>คะแนน</th><th>เวลาไทย</th><th>รายละเอียด</th><th>จัดการ</th></tr></thead><tbody>'+(fmt||'<tr><td colspan="7" style="text-align:center;padding:46px;color:#778176">ยังไม่มีข้อมูลตรงกับเงื่อนไข</td></tr>')+'</tbody></table></div><div class="pagination"><span>'+(total?offset+1:0)+'–'+Math.min(offset+50,total)+' จาก '+total+' รอบ</span><div>'+(offset?'<a class="btn" href="/?'+esc(fields(Math.max(0,offset-50)))+'">ก่อนหน้า</a>':'')+(offset+50<total?'<a class="btn" href="/?'+esc(fields(offset+50))+'">ถัดไป</a>':'')+'</div></div></section><footer>เฉพาะผู้เล่นที่ยินยอม · ผลลัพธ์ของเกมไม่ใช่การวินิจฉัยหรือแบบประเมินมาตรฐาน · ไม่บันทึกคำตอบดิบ</footer></main></body></html>';
 }
 function where(url){const q=(url.searchParams.get('q')||'').slice(0,32);let filter=url.searchParams.get('status')||'all';if(!['all','finished','started',...Object.keys(bands)].includes(filter))filter='all';let clause='started_at>=?',args=[Date.now()-ttl];if(q){clause+=" AND instr(lower(display_name),lower(?))>0";args.push(q)}if(filter==='finished')clause+=' AND finished_at IS NOT NULL';else if(filter==='started')clause+=' AND finished_at IS NULL';else if(bands[filter]){clause+=' AND band=?';args.push(filter)}const offset=Math.min(1000000,Math.max(0,parseInt(url.searchParams.get('offset'),10)||0));return {q,filter,clause,args,offset}}
+const cookieName='__Host-tikki_session';
+const sessionMs=8*3600000, bucketMs=15*60000;
+const encoder=new TextEncoder();
+const hex=buf=>Array.from(new Uint8Array(buf),x=>x.toString(16).padStart(2,'0')).join('');
+const secureEqual=async(a,b)=>{
+ const [x,y]=await Promise.all([a,b].map(v=>crypto.subtle.digest('SHA-256',encoder.encode(v))));
+ let diff=0;const aa=new Uint8Array(x),bb=new Uint8Array(y);for(let i=0;i<aa.length;i++)diff|=aa[i]^bb[i];return diff===0;
+};
+async function privateHash(password,value){
+ const key=await crypto.subtle.importKey('raw',encoder.encode(password),{name:'HMAC',hash:'SHA-256'},false,['sign']);
+ return hex(await crypto.subtle.sign('HMAC',key,encoder.encode(value)));
+}
+const tokenFrom=req=>{const values=(req.headers.get('cookie')||'').split(';').map(v=>v.trim()).filter(v=>v.startsWith(cookieName+'=')).map(v=>v.slice(cookieName.length+1));return values.length===1&&/^[a-f0-9]{64}$/.test(values[0])?values[0]:null};
+const sessionCookie=(value,age)=>cookieName+'='+value+'; Path=/; Secure; HttpOnly; SameSite=Strict; Max-Age='+age;
+const notFound=()=>response('Not found',404,'text/plain; charset=utf-8');
+function loginPage(message='',status=200){
+ return response('<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>TIKKI Console — Sign in</title><style>'+styles+'body{min-height:100dvh;display:grid;place-items:center;padding:20px}.login{width:100%;max-width:390px;padding:32px}.login h1{font-size:32px;line-height:1.2;margin:18px 0 6px}.login label{display:block;margin:28px 0 8px;font-weight:650}.login input{width:100%;padding:12px;border:1px solid #dce2d8;border-radius:10px;font-size:16px}.login button{width:100%;margin-top:14px;padding:12px}.error{color:#9c4c49;margin-top:12px}.login footer{text-align:center;margin-top:24px}</style></head><body><main class="card login"><div class="brand">TIKKI <span>Console</span></div><h1>Welcome back.</h1><p>เข้าสู่ระบบสำหรับเจ้าของ TIKKI CARD</p><form action="/login" method="post"><label for="password">รหัสผ่าน Admin</label><input id="password" name="password" type="password" required maxlength="256" autocomplete="current-password"><button class="primary" type="submit">เข้าสู่ระบบ</button></form>'+(message?'<p class="error" role="alert">'+esc(message)+'</p>':'')+'<footer>Private access only</footer></main></body></html>',status);
+}
+async function checkRate(db,password,request,now){
+ const window=Math.floor(now/bucketMs);
+ // Cloudflare populates this header at the edge. No raw IP is stored.
+ const address=request.headers.get('CF-Connecting-IP')||'unknown';
+ const ipKey='ip:'+await privateHash(password,'rate:'+address)+':'+window;
+ const globalKey='all:'+window;
+ const limit=async(key)=>db.prepare('INSERT INTO console_login_limits (id, attempts, expires_at) VALUES (?,1,?) ON CONFLICT(id) DO UPDATE SET attempts=attempts+1 RETURNING attempts').bind(key,(window+1)*bucketMs).first();
+ const ip=await limit(ipKey);
+ if(ip.attempts>5)return false;
+ const global=await limit(globalKey);
+ return global.attempts<=30;
+}
 export default {
  async fetch(request,env,ctx){
-  // Only trust the platform-authenticated invocation, never caller-set headers.
-  if(!env.ADMIN_EMAIL||!ctx.access)return response('Not found',404,'text/plain; charset=utf-8');
-  let identity;try{identity=await ctx.access.getIdentity()}catch{return response('Not found',404,'text/plain; charset=utf-8')}
-  if(typeof identity?.email!=='string'||identity.email.toLowerCase()!==env.ADMIN_EMAIL.trim().toLowerCase())return response('Not found',404,'text/plain; charset=utf-8');
-  if(!env.SOCIAL_DB)return response('Database unavailable',503,'text/plain; charset=utf-8');
-  const db=env.SOCIAL_DB,url=new URL(request.url),cut=Date.now()-ttl;
+  if(typeof env.ADMIN_PASSWORD!=='string'||env.ADMIN_PASSWORD.length<16||env.ADMIN_PASSWORD.length>256||!env.ADMIN_EMAIL||!env.SOCIAL_DB)return notFound();
+  const db=env.SOCIAL_DB,url=new URL(request.url),cut=Date.now()-ttl,now=Date.now();
+  const token=tokenFrom(request);
   try{
+   // All authenticated endpoints check a server-side session. Rotating the password
+   // invalidates old session keys immediately without storing the password in D1.
+   const tokenKey=token?await privateHash(env.ADMIN_PASSWORD,'session:'+token):null;
+   const session=tokenKey?await db.prepare('SELECT expires_at FROM console_sessions WHERE token_hash=? AND expires_at>?').bind(tokenKey,now).first():null;
+   if(url.pathname==='/login'&&request.method==='POST'){
+    if(request.headers.get('origin')!==url.origin||!(request.headers.get('content-type')||'').startsWith('application/x-www-form-urlencoded'))return response('Forbidden',403,'text/plain');
+    const declared=Number(request.headers.get('content-length')||0);
+    if(declared>2048)return response('Too large',413,'text/plain');
+    const body=await request.text();if(body.length>2048)return response('Too large',413,'text/plain');
+    const password=new URLSearchParams(body).get('password')||'';
+    if(password.length>256)return response('Too large',413,'text/plain');
+    await db.batch([db.prepare('DELETE FROM console_login_limits WHERE expires_at<=?').bind(now),db.prepare('DELETE FROM console_sessions WHERE expires_at<=?').bind(now)]);
+    if(!await checkRate(db,env.ADMIN_PASSWORD,request,now))return loginPage('ลองใหม่อีกครั้งในภายหลัง',429);
+    if(!await secureEqual(password,env.ADMIN_PASSWORD))return loginPage('รหัสผ่านไม่ถูกต้อง',401);
+    if(tokenKey)await db.prepare('DELETE FROM console_sessions WHERE token_hash=?').bind(tokenKey).run();
+    const fresh=hex(crypto.getRandomValues(new Uint8Array(32)));
+    await db.prepare('INSERT INTO console_sessions(token_hash,expires_at) VALUES (?,?)').bind(await privateHash(env.ADMIN_PASSWORD,'session:'+fresh),now+sessionMs).run();
+    return response('',303,'text/plain',{'location':'/','set-cookie':sessionCookie(fresh,sessionMs/1000)});
+   }
+   if(!session){
+    if(request.method==='GET'&&(url.pathname==='/'||url.pathname==='/login'))return loginPage();
+    return notFound();
+   }
+   if(url.pathname==='/logout'&&request.method==='POST'){
+    if(request.headers.get('origin')!==url.origin)return response('Forbidden',403,'text/plain');
+    await db.prepare('DELETE FROM console_sessions WHERE token_hash=?').bind(tokenKey).run();
+    return response('',303,'text/plain',{'location':'/','set-cookie':sessionCookie('',0)});
+   }
    if(url.pathname==='/delete'&&request.method==='POST'){
     if(request.headers.get('origin')!==url.origin)return response('Forbidden',403,'text/plain');
     const form=await request.formData(),id=form.get('id');if(typeof id!=='string'||!/^[0-9a-f-]{36}$/i.test(id))return response('Invalid record',400,'text/plain');
@@ -49,8 +104,8 @@ export default {
    const av=await db.prepare('SELECT '+facetNames.map((_,i)=>'ROUND(AVG(CAST(json_extract(facets,\'$['+i+']\') AS REAL))) AS f'+i).join(',')+' FROM social_attempts WHERE started_at>=? AND finished_at IS NOT NULL').bind(cut).first();
    const total=await db.prepare('SELECT COUNT(*) AS n FROM social_attempts WHERE '+clause).bind(...args).first();
    const list=await db.prepare('SELECT '+cols+' FROM social_attempts WHERE '+clause+' ORDER BY started_at DESC,id DESC LIMIT 50 OFFSET ?').bind(...args,offset).all();
-   return response(page(identity.email,stats,dist.results,list.results,total.n,filter,q,offset,facetNames.map((_,i)=>av['f'+i])));
+   return response(page(env.ADMIN_EMAIL,stats,dist.results,list.results,total.n,filter,q,offset,facetNames.map((_,i)=>av['f'+i])));
   }catch(e){console.error('Console request failed',String(e?.name||'Error'));return response('Unavailable',503,'text/plain; charset=utf-8')}
  },
- async scheduled(event,env,ctx){if(env.SOCIAL_DB)ctx.waitUntil(env.SOCIAL_DB.prepare('DELETE FROM social_attempts WHERE started_at<?').bind(Date.now()-ttl).run())}
+ async scheduled(event,env,ctx){if(env.SOCIAL_DB){const now=Date.now(),db=env.SOCIAL_DB;ctx.waitUntil(db.batch([db.prepare('DELETE FROM social_attempts WHERE started_at<?').bind(now-ttl),db.prepare('DELETE FROM console_sessions WHERE expires_at<=?').bind(now),db.prepare('DELETE FROM console_login_limits WHERE expires_at<=?').bind(now)]))}}
 }
