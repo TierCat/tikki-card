@@ -4,7 +4,7 @@ const W=1080,H=1920;
 const C={white:'#FFFFFF',intro:'#C2E6BD',extra:'#FFC1A9',shadow:'rgba(18,27,23,.58)'};
 const LATIN='"Arial", "Helvetica Neue", sans-serif';
 const THAI='"Noto Sans Thai", Tahoma, Arial, sans-serif';
-const bandName=score=>score<35?'INTROVERT':score>65?'EXTROVERT':'AMBIVERT';
+const bandName=score=>score<50?'INTROVERT-LEANING':score>50?'EXTROVERT-LEANING':'NO CLEAR LEAN';
 function font(ctx,size,weight=700,family=LATIN){ctx.font=weight+' '+size+'px '+family}
 // A fine translucent edge and soft shadow keep the sticker legible on photos
 // without adding an opaque panel behind the typography.
@@ -61,7 +61,7 @@ export function renderStoryCard(canvas,{name,result}){
  tracking(ctx,'SOCIAL BATTERY',972,237,27,2.7,C.white,'right');
  drawText(ctx,'ผลลัพธ์ของ '+String(name||'คุณ'),540,324,{size:36,weight:600,family:THAI,maxWidth:850});
  drawText(ctx,bandName(score),540,414,{size:96,weight:800,maxWidth:870,edge:3.4});
- drawText(ctx,result.title,540,470,{size:43,weight:600,maxWidth:846});
+ drawText(ctx,result.nickname,540,470,{size:37,weight:600,family:THAI,maxWidth:846});
  
  // The ring center remains fully transparent, so the photo itself is visible.
  // Add a discreet outer edge behind each arc to retain contrast on light photos.
