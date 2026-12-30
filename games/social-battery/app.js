@@ -1,5 +1,5 @@
 import { questions, facets, result } from './model.js?v=2';
-import { downloadStoryCard } from './story-card.js?v=1';
+import { downloadStoryCard } from './story-card.js?v=2';
 const app=document.querySelector('#app'),info=document.querySelector('#info');
 document.querySelector('#about').onclick=()=>info.showModal();
 document.querySelector('#closeInfo').onclick=()=>info.close();

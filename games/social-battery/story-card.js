@@ -49,12 +49,11 @@ function segmentLabel(ctx,x,y,value,label,color){
  drawText(ctx,value+'%',x,y,{size:112,weight:800,maxWidth:380,color,edge:3.4});
  tracking(ctx,label,x,y+50,31,2.2,C.white,'center');
 }
-export async function renderStoryCard(canvas,{name,result}){
+export function renderStoryCard(canvas,{name,result}){
  canvas.width=W;canvas.height=H;
  const ctx=canvas.getContext('2d');
  const score=Math.min(100,Math.max(0,Math.round(Number(result.score)||0)));
  const intro=100-score;
- try{await document.fonts.ready}catch{}
  // No background fill: pixels outside the type, ring, and tiny accents stay alpha=0.
  // Leave 190+ px top, 100+ px sides, and 500+ px empty bottom for a Link Sticker.
  ctx.clearRect(0,0,W,H);
@@ -82,11 +81,17 @@ export async function renderStoryCard(canvas,{name,result}){
  drawText(ctx,'ไม่ใช่เปอร์เซ็นต์บุคลิกภาพจริงหรือแบบประเมินมาตรฐาน',540,1338,{size:24,weight:500,family:THAI,maxWidth:880,edge:1.6});
  return canvas;
 }
-export async function downloadStoryCard(data){
+export function downloadStoryCard(data){
  const canvas=document.createElement('canvas');
- await renderStoryCard(canvas,data);
+ renderStoryCard(canvas,data);
+ // Create the PNG and initiate the click in the same user gesture, rather than
+ // waiting for a font/image promise (especially important on mobile Safari).
+ const bytes=atob(canvas.toDataURL('image/png').split(',')[1]);
+ const buffer=new Uint8Array(bytes.length);
+ for(let i=0;i<bytes.length;i++)buffer[i]=bytes.charCodeAt(i);
+ const url=URL.createObjectURL(new Blob([buffer],{type:'image/png'}));
  const link=document.createElement('a');
- link.download='TIKKI-Social-Battery.png';
- link.href=canvas.toDataURL('image/png');
- link.click();
+ link.download='TIKKI-Social-Battery.png';link.href=url;link.style.display='none';
+ document.body.appendChild(link);link.click();link.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),60000);
 }
