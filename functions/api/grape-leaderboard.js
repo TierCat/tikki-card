@@ -2,18 +2,18 @@ const headers={"content-type":"application/json; charset=utf-8","cache-control":
 const json=(data,status=200)=>new Response(JSON.stringify(data),{status,headers});
 const uuid=value=>typeof value==="string"&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value);
 const prepare=(db,sql,...args)=>db.prepare(sql).bind(...args);
-async function standings(db){
+async function standings(db,offset=0){
   const [board,total]=await db.batch([
-    db.prepare("SELECT name,duration_ms,achieved_at FROM grape_best ORDER BY duration_ms ASC, achieved_at ASC, player_id ASC LIMIT 20"),
+    prepare(db,"SELECT name,duration_ms,achieved_at FROM grape_best ORDER BY duration_ms ASC, achieved_at ASC, player_id ASC LIMIT 20 OFFSET ?",offset),
     db.prepare("SELECT COUNT(*) AS total FROM grape_best")
   ]);
-  return {leaderboard:board.results.map((row,i)=>({rank:i+1,name:row.name,timeMs:row.duration_ms})),total:total.results[0].total};
+  return {leaderboard:board.results.map((row,i)=>({rank:offset+i+1,name:row.name,timeMs:row.duration_ms})),total:total.results[0].total};
 }
 export async function onRequest(context){
  const {request,env}=context,db=env.GRAPE_DB;
  if(!db)return json({error:"Leaderboard is not connected yet."},503);
  try{
-  if(request.method==="GET")return json(await standings(db));
+  if(request.method==="GET"){const rawOffset=new URL(request.url).searchParams.get("offset")??"0";if(!/^\d+$/.test(rawOffset))return json({error:"Invalid offset"},400);const offset=Number(rawOffset);if(!Number.isSafeInteger(offset))return json({error:"Invalid offset"},400);return json(await standings(db,offset));}
   if(request.method!=="POST")return json({error:"Method not allowed"},405);
   const origin=request.headers.get("origin");if(origin&&origin!==new URL(request.url).origin)return json({error:"Invalid origin"},403);
   const raw=await request.text();if(raw.length>4096)return json({error:"Request too large"},413);
