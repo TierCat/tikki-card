@@ -1,4 +1,4 @@
-import { questions, options, facets, result } from './model.js';
+import { questions, facets, result } from './model.js?v=2';
 const app=document.querySelector('#app'),info=document.querySelector('#info');
 document.querySelector('#about').onclick=()=>info.showModal();
 document.querySelector('#closeInfo').onclick=()=>info.close();
@@ -41,8 +41,8 @@ function backwards(){if(state.step>0){state.step--;cache();render()}else{update(
 function render(){
  if(state.finished||state.step>=flow.length){finish();return}
  const item=flow[state.step];if(item.mini){mini(item.mini);return}
- const [f,dir,title,prompt,icon]=questions[item.q];
- update(header()+scene(icon)+'<div class="question"><h2>'+title+'</h2><p>'+prompt+'</p></div><div class="answers">'+options.map((option,i)=>'<button class="answer '+(state.answers[item.q]===i?'active':'')+'" data-answer="'+i+'"><span class="dot"></span>'+option+svg('arrow')+'</button>').join('')+'</div>'+bottom());
+ const [f,dir,title,prompt,icon,choices]=questions[item.q];
+ update(header()+scene(icon)+'<div class="question"><h2>'+title+'</h2><p>'+prompt+'</p></div><div class="answers">'+choices.map((option,i)=>'<button class="answer '+(state.answers[item.q]===i?'active':'')+'" data-answer="'+i+'"><span class="dot"></span>'+option+svg('arrow')+'</button>').reverse().join('')+'</div>'+bottom());
  document.querySelectorAll('[data-answer]').forEach(el=>el.onclick=()=>{state.answers[item.q]=Number(el.dataset.answer);advance()});document.querySelector('#prev').onclick=backwards;
 }
 const activities=[['นั่งพักกับตัวเอง','moon'],['นัดเพื่อน','friends'],['เล่นเกม','games'],['ทำงานอดิเรก','art'],['เดินเล่นข้างนอก','walk'],['ไปร้านกาแฟ','cafe'],['ไปฟังเพลง','music'],['อ่านหนังสือ','book']];
