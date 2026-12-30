@@ -1,0 +1,13 @@
+name = "tikki-console"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+preview_urls = false
+
+[[d1_databases]]
+binding = "SOCIAL_DB"
+database_name = "tikki-social-battery"
+database_id = "13a79d97-3783-4c21-9716-008464ba2877"
+
+[triggers]
+crons = ["17 0 * * *"]
